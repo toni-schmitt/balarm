@@ -65,6 +65,10 @@ closing the window or the alert stops it too.
 macOS hides the alert after a few seconds by default. To keep it on screen, change Balarm's alert
 style to Persistent in System Settings › Notifications. A Focus can still hide it.
 
+Swiping a persistent alert away normally stops the alarm too. macOS doesn't report swipes, so
+Balarm has to infer them, and in rare cases the alarm stops when a Focus switches on or a screen
+recording starts within a few seconds after you scroll or drag something.
+
 Your Mac won't go to sleep by itself while an alarm is running. It does sleep if you close the
 lid, and an alarm that ran out in the meantime rings as soon as the Mac wakes up.
 

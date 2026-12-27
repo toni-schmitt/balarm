@@ -60,7 +60,11 @@ public struct AlertSwipeDetector: Sendable {
         /// can no longer be told to be the alert's. After unlocking it was back within 0.5 s;
         /// a Focus kept it away for as long as it was on.
         public var giveUpThreshold: Duration
-        /// A trackpad swipe still scrolled as the overlay left.
+        /// Momentum carries a swiped alert on after the fingers have left the trackpad: the
+        /// overlay left 0.7 s after them when measured, and up to 1.2 s after slow synthetic
+        /// swipes in a VM. A window of 0.5 s missed those swipes, so the alarm rang on. A longer
+        /// window has a cost: a Focus or a screen recording that starts within it after any
+        /// scroll also hides the alert, which looks like a swipe and stops the alarm.
         public var scrollWindow: Duration
         /// After dragging an alert away with the mouse, the overlay left 2.5 s later.
         public var dragWindow: Duration
@@ -72,7 +76,7 @@ public struct AlertSwipeDetector: Sendable {
             goneThreshold: Duration = .milliseconds(300),
             settleThreshold: Duration = .milliseconds(500),
             giveUpThreshold: Duration = .seconds(3),
-            scrollWindow: Duration = .milliseconds(500),
+            scrollWindow: Duration = .milliseconds(1500),
             dragWindow: Duration = .seconds(4),
             maxSampleGap: Duration = .milliseconds(750)
         ) {
