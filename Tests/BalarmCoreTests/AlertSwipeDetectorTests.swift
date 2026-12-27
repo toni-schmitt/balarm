@@ -3,9 +3,9 @@ import Testing
 
 /// The sequences follow what the window server and the input showed on a Mac with
 /// persistent alerts: the overlay came up within 0.2 s of posting, also with the screen
-/// locked, and left on a swipe while the trackpad still scrolled, 2.5 s after dragging the
-/// alert away with the mouse, for the 4 s a Do Not Disturb was on, and for 0.5 s after
-/// unlocking. It stayed through Mission Control, Notification Center and Spaces.
+/// locked, and left on a swipe 0.7 s after the fingers left the trackpad, 2.5 s after
+/// dragging the alert away with the mouse, for the 4 s a Do Not Disturb was on, and for 0.5 s
+/// after unlocking. It stayed through Mission Control, Notification Center and Spaces.
 @Suite struct AlertSwipeDetectorTests {
     private let start = ContinuousClock.now
 
@@ -66,6 +66,14 @@ import Testing
         #expect(outcome(samples).swipedAt == 4.25)
     }
 
+    @Test func aSwipeCarriedOnByMomentumIsReported() {
+        // The fingers left the trackpad 0.7 s before the overlay left.
+        let samples = steps(0, 6, .overlay)
+            + [Step(at: 6.25, screen: .noOverlay, input: .scrolled(0.8))]
+            + steps(6.5, 7.5, .noOverlay, input: .scrolled(1.05))
+        #expect(outcome(samples).swipedAt == 6.75)
+    }
+
     @Test func aMouseDragIsReported() {
         let samples = steps(0, 5.5, .overlay)
             + [Step(at: 5.75, screen: .noOverlay, input: .dragged(2.5))]
@@ -73,13 +81,13 @@ import Testing
         #expect(outcome(samples).swipedAt == 6.25)
     }
 
-    @Test(arguments: [Input.scrolled(0.5), .dragged(4)])
+    @Test(arguments: [Input.scrolled(1.5), .dragged(4)])
     func aGestureAtTheEdgeOfItsWindowCounts(input: Input) {
         let samples = steps(0, 2, .overlay) + steps(2.25, 3.5, .noOverlay, input: input)
         #expect(outcome(samples).swipedAt == 2.75)
     }
 
-    @Test(arguments: [Input.scrolled(0.75), .dragged(4.5)])
+    @Test(arguments: [Input.scrolled(1.75), .dragged(4.5)])
     func aGestureLongBeforeTheOverlayLeftIsNoSwipe(input: Input) {
         let samples = steps(0, 2, .overlay) + steps(2.25, 6, .noOverlay, input: input)
         #expect(outcome(samples) == (.gaveUp, nil))
