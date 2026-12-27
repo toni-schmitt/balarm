@@ -53,8 +53,9 @@ fill in hours, minutes and seconds separately, click the time.
   </picture>
 </p>
 
-While an alarm is running, you can see the time left in the menu bar and on the Dock icon. The
-alarm keeps going if you close the window, but quitting Balarm cancels it.
+While an alarm is running, you can see the time left in the menu bar, and on the Dock icon if you
+allow badges for Balarm. The alarm keeps going if you close the window, but quitting Balarm
+cancels it.
 
 ## When the alarm rings
 
